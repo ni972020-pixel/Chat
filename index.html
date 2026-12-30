@@ -1,345 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>Защищённый чат с роботом</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11131b"><meta name="description" content="Анонимный текстовый чат для спокойного общения.">
+<title>Анонимный чат</title>
 <style>
-:root{
-  --bg:#0a0a0a;--panel:#141414;--panel2:#1c1c1c;--panel3:#242424;
-  --border:#2e2e2e;--text:#f5f5f5;--muted:#9a9a9a;--accent:#fff;--radius:14px;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;height:100dvh;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
-button,.msg{transition:background .2s,color .2s,transform .15s,opacity .25s,box-shadow .25s}
-button:hover{filter:brightness(1.15)}
-button:active{transform:scale(.96)}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
-@keyframes typingDot{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
-@keyframes shakeAlert{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-
-#chatApp{
-  display:flex;flex-direction:column;height:100dvh;max-width:780px;margin:0 auto;
-  background:var(--panel);border-left:1px solid var(--border);border-right:1px solid var(--border);
-  animation:fadeIn .3s ease;
-}
-.chat-header{
-  display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--panel2);
-  border-bottom:1px solid var(--border);flex-shrink:0;
-}
-.bot-avatar{
-  width:40px;height:40px;border-radius:50%;background:var(--panel3);border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
-}
-.bot-avatar.online{box-shadow:0 0 0 2px var(--accent)}
-.chat-title{font-weight:700;font-size:15px}
-.chat-status{font-size:11px;color:var(--muted)}
-.header-actions{margin-left:auto;display:flex;gap:6px}
-.hdr-btn{
-  background:var(--panel3);color:var(--text);border:none;padding:7px 11px;border-radius:8px;
-  font-size:12px;font-weight:700;cursor:pointer;
-}
-.messages-wrap{
-  flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;
-  scroll-behavior:smooth;
-}
-.msg{
-  max-width:78%;padding:9px 13px;border-radius:var(--radius);font-size:14px;line-height:1.45;
-  word-break:break-word;position:relative;animation:slideUp .22s ease;
-}
-.msg.bot{background:var(--panel3);color:var(--text);align-self:flex-start;border:1px solid var(--border)}
-.msg.me{background:var(--accent);color:#000;align-self:flex-end}
-.msg.alert{
-  background:#3a1010;border:1px solid #ff3b3b;color:#ffb3b3;align-self:center;
-  font-weight:700;animation:slideUp .22s ease,shakeAlert .4s ease;
-}
-.msg .time{font-size:10px;opacity:.55;margin-top:4px;text-align:right}
-.msg .sender{font-size:11px;font-weight:800;color:var(--muted);margin-bottom:3px}
-.msg.me .sender{color:#333}
-.typing-bubble{
-  align-self:flex-start;background:var(--panel3);border:1px solid var(--border);border-radius:var(--radius);
-  padding:12px 16px;display:none;gap:5px;align-items:center;
-}
-.typing-bubble.show{display:flex;animation:popIn .2s ease}
-.typing-bubble span{width:7px;height:7px;border-radius:50%;background:var(--muted);display:inline-block;animation:typingDot 1.2s infinite}
-.typing-bubble span:nth-child(2){animation-delay:.15s}
-.typing-bubble span:nth-child(3){animation-delay:.3s}
-.chat-input-row{
-  display:flex;padding:10px;gap:8px;background:var(--panel2);border-top:1px solid var(--border);align-items:center;
-}
-.chat-input-row input{
-  flex:1;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--panel);
-  color:var(--text);font-size:14px;min-width:0;
-}
-.chat-input-row input:focus{outline:none;border-color:var(--accent)}
-.chat-input-row button{
-  background:var(--accent);color:#000;border:none;padding:12px 16px;border-radius:10px;
-  cursor:pointer;font-size:14px;font-weight:800;flex-shrink:0;
-}
-@media(max-width:500px){
-  .chat-header{padding:10px 12px}
-  .messages-wrap{padding:12px 10px}
-  .msg{max-width:88%}
-}
+:root{color-scheme:dark;--bg:#10121a;--panel:#191c27;--panel2:#202432;--line:#303647;--text:#f4f5fb;--muted:#9ba2b5;--accent:#a88bff;--cyan:#83d9e8;--danger:#ff788c;--ok:#82d8b0}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}body{min-height:100dvh;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(75px);opacity:.2;animation:drift 18s ease-in-out infinite alternate}
+body:before{width:360px;height:360px;background:#8061db;top:-130px;left:-120px}body:after{width:330px;height:330px;background:#387b91;right:-130px;bottom:-130px;animation-delay:-8s}
+@keyframes drift{to{transform:translate(65px,45px) scale(1.18)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes pulse{50%{box-shadow:0 0 0 10px #a88bff12,0 0 35px #a88bff38}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes dot{50%{transform:translateY(-5px);opacity:1}}@keyframes shimmer{to{background-position:-200% 0}}@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+button,input{font:inherit}button{cursor:pointer;min-height:46px;border:0;border-radius:14px;padding:0 17px;color:var(--text);background:var(--panel2);transition:transform .18s,background .2s,box-shadow .2s,opacity .2s}button:hover{background:#30364a;box-shadow:0 7px 22px #0003}button:active{transform:scale(.96)}button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.shell{width:min(100%,760px);min-height:100dvh;margin:auto;padding:22px 18px 30px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 2px;animation:rise .5s both}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#c1a8ff,#7562c8);display:grid;place-items:center;color:#171321;font-size:21px;font-weight:900;box-shadow:0 8px 25px #9a7aff33}.brand strong{font-size:16px;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.top-actions{display:flex;gap:8px}.ghost{border:1px solid var(--line);background:#191c27cc;padding:0 13px;font-size:13px}
+.card{background:linear-gradient(145deg,#1b1e2aee,#171a24ee);border:1px solid #ffffff0d;border-radius:25px;box-shadow:0 20px 70px #0003;animation:rise .55s both}.hero{padding:27px 25px 24px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #bba8ff1b;border-radius:50%;right:-75px;top:-85px;box-shadow:0 0 0 22px #bba8ff08,0 0 0 44px #bba8ff05}.eyebrow{font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:.18em;font-weight:800}.hero h1{font-size:clamp(27px,6vw,39px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 9px}.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.6;max-width:480px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-top:19px}.status i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:23px}.primary{background:linear-gradient(120deg,#b49aff,#8b75db);color:#171321;font-weight:800;box-shadow:0 8px 25px #9b7aff2b}.primary:hover{background:linear-gradient(120deg,#c2adff,#9a86eb)}.secondary{border:1px solid var(--line);font-weight:700}
+.room{display:none;min-height:410px;overflow:hidden;flex-direction:column}.room.active{display:flex;animation:pop .25s ease}.roomhead{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line)}.partner{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:14px;background:#a88bff20;color:#d4c7ff;display:grid;place-items:center;font-size:17px}.partner b{font-size:14px}.partner small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.messages{flex:1;min-height:260px;max-height:48dvh;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}.bubble{max-width:82%;padding:11px 14px;border-radius:17px 17px 17px 5px;background:#292e3d;color:#eef0f7;font-size:14px;line-height:1.5;overflow-wrap:anywhere;animation:rise .2s}.bubble.mine{align-self:flex-end;background:#a48af0;color:#171321;border-radius:17px 17px 5px 17px}.bubble time{display:block;font-size:10px;opacity:.55;margin-top:5px;text-align:right}.composer{display:flex;gap:9px;padding:13px;border-top:1px solid var(--line)}.composer input,.field input{width:100%;min-width:0;background:#11141d;border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--text);outline:none}.composer input:focus,.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a88bff19}.send{width:48px;min-width:48px;padding:0;background:var(--accent);color:#171321;font-weight:900;font-size:18px}.typing{display:flex;gap:5px;align-items:center;color:var(--muted);font-size:12px;padding:0 20px 12px}.typing span{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:dot .9s infinite}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+.searching{display:none;text-align:center;padding:35px 20px}.searching.active{display:block}.orb{width:76px;height:76px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#b8a5ff,#7966c8);color:#171321;font-size:27px;animation:pulse 1.8s infinite}.searching h2{font-size:20px;margin:0 0 8px}.searching p{color:var(--muted);font-size:13px}.loader{display:flex;justify-content:center;gap:6px;margin:18px}.loader i{width:6px;height:6px;background:#b9a7ff;border-radius:50%;animation:dot .9s infinite}.loader i:nth-child(2){animation-delay:.12s}.loader i:nth-child(3){animation-delay:.24s}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{padding:17px 18px}.mini b{font-size:13px}.mini p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 0}.rules{padding:19px 21px}.rules h3{margin:0 0 12px;font-size:14px}.rules ul{margin:0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.75}.foot{text-align:center;color:#777f92;font-size:10px;padding:3px 0 0}
+.overlay{position:fixed;inset:0;background:#070911b8;backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}.modal{width:min(100%,420px);padding:24px;border-radius:23px;background:#1c202c;border:1px solid #ffffff16;box-shadow:0 30px 100px #0009;animation:pop .22s}.modal h2{font-size:20px;margin:0 0 8px}.modal p{font-size:13px;color:var(--muted);line-height:1.6}.modal .field{margin:17px 0}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}.modal-actions{display:flex;gap:9px;margin-top:17px}.modal-actions button{flex:1}.notice{border:1px solid #d8ad5a44;background:#c08a2517;border-radius:14px;padding:12px;color:#e8c98c;font-size:12px;line-height:1.5;margin-top:12px}
+@media(max-width:520px){.shell{padding:13px 12px 22px;gap:12px}.hero{padding:23px 19px}.bottom{grid-template-columns:1fr}.top-actions button{min-height:42px}.room{min-height:390px}.messages{max-height:44dvh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-
-<div id="chatApp">
-  <div class="chat-header">
-    <div class="bot-avatar online" id="botAvatar">🤖</div>
-    <div>
-      <div class="chat-title">Робот</div>
-      <div class="chat-status" id="chatStatus">подключение…</div>
-    </div>
-    <div class="header-actions">
-      <button class="hdr-btn" id="btnRename">Ник</button>
-      <button class="hdr-btn" id="btnClear">Очистить</button>
-    </div>
-  </div>
-
-  <div class="messages-wrap" id="messages"></div>
-
-  <div class="typing-bubble" id="typingBubble"><span></span><span></span><span></span></div>
-
-  <div class="chat-input-row">
-    <input id="msgInput" placeholder="Сообщение роботу..." autocomplete="off" />
-    <button id="btnSend">➤</button>
-  </div>
-</div>
-
+<main class="shell">
+<header class="top"><div class="brand"><div class="logo">◌</div><div><strong>ТИШЕ</strong><small>анонимный текстовый чат</small></div></div><div class="top-actions"><button class="ghost" id="rulesBtn">Правила</button><button class="ghost" id="settingsBtn">⚙ Настройки</button></div></header>
+<section class="card hero" id="home">
+<div class="eyebrow">случайные разговоры · без профиля</div><h1>Иногда проще<br>говорить анонимно.</h1><p>Найди случайного собеседника и поговори на любую безопасную тему. Без регистрации и публичного профиля.</p>
+<div class="status"><i></i><span id="statusText">Подключаемся к чату…</span></div>
+<div class="actions"><button class="primary" id="startBtn">Начать поиск</button><button class="secondary" id="stopBtn" disabled>Остановить</button></div>
+</section>
+<section class="card searching" id="searching"><div class="orb">⌕</div><h2>Ищем собеседника</h2><p>Подбираем случайного участника твоей возрастной группы.</p><div class="loader"><i></i><i></i><i></i></div><button class="secondary" id="cancelSearch">Отменить поиск</button></section>
+<section class="card room" id="room"><div class="roomhead"><div class="partner"><div class="avatar">◉</div><div><b id="partnerName">Аноним</b><small id="partnerStatus">собеседник найден</small></div></div><button class="ghost" id="reportBtn">Пожаловаться</button></div><div class="messages" id="messages"><div class="bubble">Собеседник найден. Поздоровайся и соблюдай правила общения.</div></div><div class="typing" id="typing" hidden><span></span><span></span><span></span> соединение активно</div><form class="composer" id="sendForm"><input id="messageInput" maxlength="700" autocomplete="off" placeholder="Напиши сообщение…" aria-label="Сообщение"><button class="send" aria-label="Отправить">➤</button></form><div class="composer" style="border-top:0;padding-top:0"><button class="secondary" style="flex:1" id="nextBtn">Другой собеседник</button><button class="secondary" style="flex:1" id="endBtn">Завершить</button></div></section>
+<section class="bottom"><div class="card mini"><b>Анонимность</b><p>Вход автоматический. Ник можно придумать в настройках, не указывая настоящее имя.</p></div><div class="card mini"><b>Уважение прежде всего</b><p>Личные контакты, угрозы, травля и небезопасный контент запрещены.</p></div></section>
+<section class="card rules"><h3>Коротко о правилах</h3><ul><li>Можно: дружелюбно общаться, обсуждать интересы, музыку, игры и учёбу.</li><li>Нельзя: обмениваться контактами и номерами, просить личные данные.</li><li>Нельзя: сексуальный контент, угрозы, травля, насилие и экстремистская пропаганда.</li><li>Не отправляй адрес, школу, документы, фото или другие личные сведения.</li></ul></section>
+<footer class="foot">ТИШЕ · анонимное общение без обмена личными контактами</footer>
+</main>
+<div class="overlay" id="modalOverlay"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Правила чата</h2><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></section></div>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
-  getAuth, signInAnonymously, onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
-  getDatabase, ref, push, onValue, remove, onChildAdded, get
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-/* ===== КОНФИГ ===== */
-const firebaseConfig = {
-  apiKey: "AIzaSyDQKByL0OP5IdIMihBs13C40xlzhW8_9Bs",
-  authDomain: "server-c8750.firebaseapp.com",
-  databaseURL: "https://server-c8750-default-rtdb.firebaseio.com",
-  projectId: "server-c8750",
-  appId: "1:512459001568:web:b15e7e7c9948389de24a85"
-};
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getDatabase(app);
-
-const $ = id => document.getElementById(id);
-const messagesEl = $('messages');
-const typingBubble = $('typingBubble');
-const msgInput = $('msgInput');
-const chatStatus = $('chatStatus');
-
-let myUid = null;
-let myName = localStorage.getItem('botChatName') || 'Гость';
-let alertShown = new Set();
-let lastSendTs = 0;
-let burstCount = 0;
-let burstResetTimer = null;
-
-/* ===== АНОНИМНЫЙ ВХОД ===== */
-signInAnonymously(auth).catch(e => {
-  console.error('auth err', e);
-  chatStatus.textContent = 'ошибка входа';
-});
-onAuthStateChanged(auth, user => {
-  if (user) {
-    myUid = user.uid;
-    chatStatus.textContent = 'в сети';
-    listenChat();
-    listenAlerts();
-  } else {
-    chatStatus.textContent = 'не авторизован';
-  }
-});
-
-/* ===== УТИЛИТЫ ===== */
-function fmtTime(ts) {
-  if (!ts) return '';
-  return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-}
-
-/* ===== РЕНДЕР СООБЩЕНИЯ ===== */
-function renderMsg(m) {
-  if (!m || !m.text) return;
-  const isMe = m.from === myUid;
-  const isBot = m.from === 'bot';
-  const isAlert = m.kind === 'intrusion';
-
-  const div = document.createElement('div');
-  div.className = 'msg ' + (isAlert ? 'alert' : isMe ? 'me' : 'bot');
-
-  if (isBot && !isAlert) {
-    const sender = document.createElement('div');
-    sender.className = 'sender';
-    sender.textContent = 'Робот';
-    div.appendChild(sender);
-  }
-  const text = document.createElement('div');
-  text.textContent = m.text; // textContent — безопасно, без HTML
-  div.appendChild(text);
-
-  const time = document.createElement('div');
-  time.className = 'time';
-  time.textContent = fmtTime(m.ts);
-  div.appendChild(time);
-
-  messagesEl.appendChild(div);
-  messagesEl.scrollTop = messagesEl.scrollHeight;
-}
-
-/* ===== СЛУШАЕМ ЧАТ ===== */
-function listenChat() {
-  onValue(ref(db, 'chat'), (snap) => {
-    messagesEl.innerHTML = '';
-    const data = snap.val() || {};
-    const arr = Object.entries(data)
-      .map(([k, v]) => ({ id: k, ...v }))
-      .filter(m => m && m.text)
-      .sort((a, b) => (a.ts || 0) - (b.ts || 0))
-      .slice(-100); // лимит истории
-    for (const m of arr) renderMsg(m);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-  });
-}
-
-/* ===== СЛУШАЕМ АЛЕРТЫ БЕЗОПАСНОСТИ ===== */
-function listenAlerts() {
-  onChildAdded(ref(db, 'securityAlerts'), async (snap) => {
-    const a = snap.val();
-    if (!a || alertShown.has(snap.key)) return;
-    alertShown.add(snap.key);
-    // Бот пишет в чат предупреждение
-    await push(ref(db, 'chat'), {
-      from: 'bot',
-      name: 'Робот',
-      text: '⚠️ Кто-то взламывает этот сайт!',
-      ts: Date.now(),
-      kind: 'intrusion'
-    });
-  });
-}
-
-/* ===== ОТПРАВКА АЛЕРТА В БАЗУ ===== */
-async function sendSecurityAlert(reason) {
-  try {
-    await push(ref(db, 'securityAlerts'), {
-      kind: 'intrusion',
-      reason: String(reason).slice(0, 200),
-      ts: Date.now()
-    });
-  } catch(_) {}
-}
-
-/* ===== ПРОВЕРКА ПОДОЗРИТЕЛЬНОГО ВВОДА ===== */
-function validateInput(text, name) {
-  if (!text || !text.trim()) return 'пустое сообщение';
-  if (text.length > 1000) return 'слишком длинное сообщение (>1000)';
-  if (!name || name.length > 20) return 'некорректное имя';
-  if (text.includes('from:') || text.includes('"bot"') || text.includes('<script')) return 'подозрительный текст';
-  return null;
-}
-
-/* ===== ОТПРАВКА СООБЩЕНИЯ ===== */
-async function sendMessage(text) {
-  if (!myUid) return alert('Нет соединения');
-  const t = text.trim();
-  if (!t) return;
-
-  // антифлуд
-  const now = Date.now();
-  if (now - lastSendTs < 700) {
-    await sendSecurityAlert('флуд: слишком частые сообщения');
-    return;
-  }
-  lastSendTs = now;
-
-  // счётчик всплесков
-  burstCount++;
-  clearTimeout(burstResetTimer);
-  burstResetTimer = setTimeout(() => burstCount = 0, 3000);
-  if (burstCount > 5) {
-    await sendSecurityAlert('флуд: >5 сообщений за 3 сек');
-    burstCount = 0;
-    return;
-  }
-
-  // валидация
-  const err = validateInput(t, myName);
-  if (err) {
-    await sendSecurityAlert('невалидный ввод: ' + err);
-    return;
-  }
-
-  try {
-    await push(ref(db, 'chat'), {
-      from: myUid,
-      name: myName.slice(0, 20),
-      text: t,
-      ts: Date.now()
-    });
-    await botReply(t);
-  } catch(e) {
-    console.warn('send err', e);
-    await sendSecurityAlert('ошибка записи: ' + (e.message || ''));
-  }
-}
-
-/* ===== РОБОТ ===== */
-const botAnswers = [
-  { keys: ['привет', 'здравствуй', 'хай', 'hello'], reply: 'Привет! Я простой робот. Чем помочь?' },
-  { keys: ['как дела', 'как ты', 'как жизнь'], reply: 'У меня всё отлично — я же программа 🙂' },
-  { keys: ['кто ты', 'что ты', 'твое имя'], reply: 'Я бот для чата. Меня зовут Робот.' },
-  { keys: ['пока', 'до свидания', 'бай'], reply: 'Пока! Возвращайся ещё.' },
-  { keys: ['спасибо', 'благодарю'], reply: 'Пожалуйста! 😊' },
-  { keys: ['помощь', 'help', 'что умеешь'], reply: 'Отвечаю на: привет, как дела, кто ты, пока, спасибо.' }
-];
-function getBotReply(text) {
-  const low = text.toLowerCase();
-  for (const a of botAnswers) if (a.keys.some(k => low.includes(k))) return a.reply;
-  return 'Интересно! Расскажи подробнее.';
-}
-async function botReply(userText) {
-  typingBubble.classList.add('show');
-  await new Promise(r => setTimeout(r, 600 + Math.random() * 600));
-  typingBubble.classList.remove('show');
-  const reply = getBotReply(userText);
-  await push(ref(db, 'chat'), {
-    from: 'bot',
-    name: 'Робот',
-    text: reply,
-    ts: Date.now()
-  });
-}
-
-/* ===== UI ===== */
-$('btnSend').onclick = async () => {
-  const t = msgInput.value.trim();
-  if (!t) return;
-  msgInput.value = '';
-  await sendMessage(t);
-};
-msgInput.addEventListener('keydown', e => {
-  if (e.key === 'Enter') { e.preventDefault(); $('btnSend').click(); }
-});
-$('btnRename').onclick = () => {
-  const n = prompt('Ваше имя в чате:', myName);
-  if (n === null) return;
-  myName = n.trim().slice(0, 20) || 'Гость';
-  localStorage.setItem('botChatName', myName);
-  alert('Имя изменено: ' + myName);
-};
-$('btnClear').onclick = async () => {
-  if (!confirm('Очистить весь чат?')) return;
-  await remove(ref(db, 'chat'));
-};
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getDatabase,ref,onValue,query,limitToLast} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
+const firebaseConfig={apiKey:"AIzaSyDQKByLO0P5IdIMihBs13C40xlzhW8_9Bs",authDomain:"server-c8750.firebaseapp.com",databaseURL:"https://server-c8750-default-rtdb.firebaseio.com",projectId:"server-c8750",storageBucket:"server-c8750.firebasestorage.app",messagingSenderId:"512459001568",appId:"1:512459001568:web:b15e7e7c9948389de24a85",measurementId:"G-N0YLTTFF7K"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app),functions=getFunctions(app);
+const call=name=>httpsCallable(functions,name);
+const $=id=>document.getElementById(id);
+let uid=null,matchId=null,partnerUid=null,stopMatchListener=null,stopUserListener=null,stopMessages=null,searching=false,ending=false,nick=localStorage.getItem("quietNick")||"Аноним",rulesAccepted=localStorage.getItem("quietRulesAccepted")==="yes",ageConfirmed=localStorage.getItem("quietAgeConfirmed")==="yes",lastMessageKey="";
+const show=(id,on)=>$(id).classList.toggle("active",on);
+function modal(title,body,buttons){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modalActions").replaceChildren();for(const b of buttons){const el=document.createElement("button");el.textContent=b.label;el.className=b.primary?"primary":"secondary";el.onclick=b.action;$("modalActions").append(el)}$("modalOverlay").classList.add("show")}
+function closeModal(){$("modalOverlay").classList.remove("show")}
+function alertMessage(message){modal("Сообщение",'<p>'+escapeHtml(message)+'</p>',[{label:"Понятно",primary:true,action:closeModal}])}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showRules(first=false){modal("Правила анонимного чата",'<p><b>Можно:</b> дружелюбно общаться, обсуждать хобби, музыку, фильмы, игры и учёбу.</p><p><b>Нельзя:</b> просить или отправлять номера, адреса, ссылки на личные аккаунты и другие контакты; сексуальный контент; угрозы, травлю, насилие, пропаганду ненависти или экстремизма.</p><p>Не сообщай настоящее имя, школу, адрес, пароли и другие личные сведения. Если собеседник нарушает правила, заверши разговор и пожалуйся.</p>',[{label:first?"Принимаю правила":"Закрыть",primary:true,action:()=>{if(first){rulesAccepted=true;localStorage.setItem("quietRulesAccepted","yes")}closeModal()}}])}
+function setStatus(s){$("statusText").textContent=s}
+function stopListeners(){if(stopMatchListener)stopMatchListener();if(stopMessages)stopMessages();stopMatchListener=stopMessages=null}
+function renderMessage(m,key){if(!m||!m.text||key===lastMessageKey)return;lastMessageKey=key;const el=document.createElement("div");el.className="bubble"+(m.from===uid?" mine":"");const txt=document.createElement("div");txt.textContent=m.text;const time=document.createElement("time");time.textContent=new Date(m.ts||Date.now()).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});el.append(txt,time);$("messages").append(el);$("messages").scrollTop=$("messages").scrollHeight}
+function enterMatch(id,data){if(matchId===id)return;matchId=id;partnerUid=Object.keys(data.participants||{}).find(x=>x!==uid)||null;const names=data.names||{};$("partnerName").textContent=names[partnerUid]||"Аноним";$("messages").replaceChildren();lastMessageKey="";show("searching",false);show("room",true);show("home",false);$("messageInput").focus();setStatus("Собеседник найден");if(stopMessages)stopMessages();stopMessages=onValue(query(ref(db,"matches/"+id+"/messages"),limitToLast(100)),snap=>{const values=snap.val()||{};for(const [k,v] of Object.entries(values).sort((a,b)=>(a[1].ts||0)-(b[1].ts||0)))renderMessage(v,k)})}
+async function startSearch(){if(!uid||searching||matchId)return;if(!ageConfirmed){modal("Возрастная группа",'<p>Этот чат предназначен только для подростков 13–17 лет. Взрослые пользователи не допускаются. Подтверди, что тебе от 13 до 17 лет.</p>',[{label:"Мне 13–17 лет",primary:true,action:()=>{ageConfirmed=true;localStorage.setItem("quietAgeConfirmed","yes");closeModal();startSearch()}},{label:"Не подходит",action:closeModal}]);return}if(!rulesAccepted){showRules(true);return}searching=true;show("home",false);show("room",false);show("searching",true);$("startBtn").disabled=true;$("stopBtn").disabled=false;setStatus("Ищем собеседника…");try{await call("startSearch")({nick})}catch(e){searching=false;show("searching",false);show("home",true);$("startBtn").disabled=false;$("stopBtn").disabled=true;setStatus("Не удалось начать поиск");alertMessage(e.message||"Не удалось начать поиск. Проверь подключение Firebase.")}}
+async function stopSearch(){if(!searching)return;searching=false;try{await call("stopSearch")()}catch(e){}show("searching",false);show("home",true);$("startBtn").disabled=false;$("stopBtn").disabled=true;setStatus("Поиск остановлен")}
+async function endChat(rate){if(!matchId||ending)return;ending=true;const old=matchId;stopListeners();matchId=null;partnerUid=null;show("room",false);show("home",true);$("startBtn").disabled=false;$("stopBtn").disabled=true;setStatus("Разговор завершён");try{await call("endChat")({matchId:old})}catch(e){}ending=false;if(rate)modal("Оцени разговор","<p>Как прошёл разговор? Оценка помогает улучшать подбор собеседников.</p>",[{label:"👍 Понравился",primary:true,action:async()=>{closeModal();try{await call("ratePartner")({matchId:old,rating:1})}catch(e){}}},{label:"👎 Не понравился",action:async()=>{closeModal();try{await call("ratePartner")({matchId:old,rating:-1})}catch(e){}}}])}
+onAuthStateChanged(auth,async user=>{if(!user)return;uid=user.uid;setStatus("Подключено анонимно");stopUserListener=onValue(ref(db,"users/"+uid+"/activeMatch"),snap=>{const id=snap.val();if(id){onValue(ref(db,"matches/"+id),(m)=>{if(m.exists())enterMatch(id,m.val())})}else if(matchId){matchId=null;stopListeners();show("room",false);show("home",true);$("startBtn").disabled=false;setStatus("Собеседник завершил разговор")}})});
+signInAnonymously(auth).catch(e=>{setStatus("Ошибка анонимного входа");alertMessage("Не удалось подключиться. В Firebase Console включи Authentication → Sign-in method → Anonymous.")});
+$("startBtn").onclick=startSearch;$("stopBtn").onclick=stopSearch;$("cancelSearch").onclick=stopSearch;$("nextBtn").onclick=async()=>{await endChat(false);startSearch()};$("endBtn").onclick=()=>endChat(true);
+$("sendForm").onsubmit=async e=>{e.preventDefault();const text=$("messageInput").value.trim();if(!text||!matchId)return; $("messageInput").value="";try{const r=await call("sendMessage")({matchId,text});if(r.data?.notice)alertMessage(r.data.notice)}catch(err){alertMessage(err.message||"Сообщение не отправлено")}};
+$("settingsBtn").onclick=()=>modal("Настройки",'<div class="field"><label for="nickInput">Никнейм · до 25 символов</label><input id="nickInput" maxlength="25" value="'+escapeHtml(nick)+'" placeholder="Аноним"></div><p>Не используй настоящее имя, номер телефона или другие личные данные.</p>',[{label:"Сохранить",primary:true,action:async()=>{const v=$("nickInput").value.trim().slice(0,25)||"Аноним";nick=v;localStorage.setItem("quietNick",v);try{await call("setNick")({nick:v})}catch(e){}closeModal()}},{label:"Отмена",action:closeModal}]);
+$("rulesBtn").onclick=()=>showRules(false);$("reportBtn").onclick=()=>modal("Пожаловаться",'<p>Отправить жалобу на собеседника? Не продолжай разговор, если тебе некомфортно.</p>',[{label:"Отправить жалобу",primary:true,action:async()=>{const id=matchId;closeModal();try{await call("reportPartner")({matchId:id,reason:"Нарушение правил чата"});await endChat(false);alertMessage("Жалоба отправлена. Спасибо, что помогаешь поддерживать безопасное общение.")}catch(e){alertMessage(e.message||"Не удалось отправить жалобу")}}},{label:"Отмена",action:closeModal}]);
+if(!rulesAccepted)setTimeout(()=>showRules(true),450);
 </script>
-</body>
-</html>
+</body></html>
